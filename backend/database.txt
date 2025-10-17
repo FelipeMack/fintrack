@@ -1,0 +1,56 @@
+table: sys_user
+fields:
+  id: uuid PK,
+  name: string not null,
+  email: string not null unique,
+  birth_date: date not null,
+  password_hash: string not null,
+  is_active: boolean not null default true
+
+table: tb_card
+fields:
+  id: uuid PK,
+  user_id: uuid FK not null,
+  name: string not null,
+  flag: choice [visa, mastercard, elo, american_express, maestro, banco_do_brasil],
+  type: choice [credit, debit],
+  due_date: date not null
+
+table: tb_transaction
+fields:
+  id: uuid PK,
+  user_id: uuid FK not null,
+  card_id: uuid FK,
+  transaction_date: datetime not null,
+  category_id: tb_category FK not null,
+  description: string not null,
+  amount: decimal(10,2) not null
+
+table: tb_category
+fields:
+  id: uuid PK,
+  user_id: uuid FK not null,
+  name: string not null,
+  #default para todos os usuarios novos: choice [food, utilities, leisure, transport, health, education, pet, other],
+
+
+table: tb_bill
+fields:
+  id: uuid PK,
+  user_id: uuid FK not null,
+  item: string not null,
+  amount: decimal(10,2) not null,
+  due_date: date not null,
+  status: choice [paid, pending, cancelled] default pending,
+  recurrence: choice [weekly, biweekly, monthly, quarterly, semiannual, annual] default monthly
+
+table: tb_goal
+fields:
+  id: uuid PK,
+  user_id: uuid FK not null,
+  category_id: uuid FK not null,
+  month: integer not null,        
+  year: integer not null,
+  target_amount: decimal(10,2) not null,
+  current_amount: decimal(10,2) default 0,
+  status: choice [on_track, exceeded, achieved]
